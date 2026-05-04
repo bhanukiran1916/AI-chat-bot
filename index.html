@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Storybook</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+  <style>
+    
+    .theme-default {
+      --primary-color: #6d4c41;
+      --primary-hover: #5d4037;
+      --accent-color: #b2967d;
+      --background-color: #fff8dc;
+      --text-color: #3e2723;
+      --shadow-color: rgba(0, 0, 0, 0.3);
+      --overlay-color: rgba(62, 39, 35, 0.4);
+    }
+    
+    .theme-ocean {
+      --primary-color: #1a237e;
+      --primary-hover: #0d47a1;
+      --accent-color: #64b5f6;
+      --background-color: #e3f2fd;
+      --text-color: #0d47a1;
+      --shadow-color: rgba(13, 71, 161, 0.3);
+      --overlay-color: rgba(13, 71, 161, 0.4);
+    }
+    
+    .theme-forest {
+      --primary-color: #2e7d32;
+      --primary-hover: #1b5e20;
+      --accent-color: #81c784;
+      --background-color: #e8f5e9;
+      --text-color: #1b5e20;
+      --shadow-color: rgba(27, 94, 32, 0.3);
+      --overlay-color: rgba(27, 94, 32, 0.4);
+    }
+    
+    .theme-sunset {
+      --primary-color: #d84315;
+      --primary-hover: #bf360c;
+      --accent-color: #ffab91;
+      --background-color: #fff3e0;
+      --text-color: #bf360c;
+      --shadow-color: rgba(191, 54, 12, 0.3);
+      --overlay-color: rgba(191, 54, 12, 0.4);
+    }
+    
+    .theme-cosmic {
+      --primary-color: #4a148c;
+      --primary-hover: #311b92;
+      --accent-color: #b39ddb;
+      --background-color: #f3e5f5;
+      --text-color: #311b92;
+      --shadow-color: rgba(74, 20, 140, 0.3);
+      --overlay-color: rgba(74, 20, 140, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: url('/api/placeholder/1920/1080') no-repeat center center fixed;
+      background-size: cover;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: var(--overlay-color);
+      backdrop-filter: blur(5px);
+      z-index: -1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      padding: 40px 20px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      width: 100%;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: #fff;
+      text-shadow: 2px 2px 6px var(--shadow-color);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+
+    h1::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--accent-color);
+      border-radius: 2px;
+    }
+
+    .subtitle {
+      color: #fff;
+      font-size: 1.2rem;
+      margin-top: 15px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    form {
+      width: 100%;
+      max-width: 700px;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .form-group {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 140px;
+      padding: 1.2rem;
+      font-size: 1.1rem;
+      border-radius: 15px;
+      border: none;
+      font-family: 'Playfair Display', serif;
+      background: var(--background-color);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      resize: vertical;
+      transition: all 0.3s;
+    }
+
+    textarea:focus {
+      outline: none;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+      transform: translateY(-2px);
+    }
+
+    .form-border {
+      position: absolute;
+      top: -8px;
+      left: -8px;
+      right: -8px;
+      bottom: -8px;
+      border: 3px solid var(--accent-color);
+      border-radius: 20px;
+      pointer-events: none;
+      opacity: 0.6;
+    }
+
+    .btn-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    button {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.2rem;
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: bold;
+      font-family: 'Quicksand', sans-serif;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    button::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: all 0.6s;
+      z-index: -1;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    button:hover::before {
+      left: 100%;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .storybook-container {
+      width: 100%;
+    }
+
+    .storybook {
+      background: rgba(255, 248, 220, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: var(--text-color);
+      position: relative;
+      transition: all 0.5s ease;
+      background: var(--background-color);
+      opacity: 0.95;
+    }
+
+    .storybook:hover {
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    .storybook::before {
+      content: "";
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      bottom: 20px;
+      border: 2px solid rgba(178, 150, 125, 0.3);
+      border-radius: 10px;
+      pointer-events: none;
+      border-color: var(--accent-color);
+      opacity: 0.3;
+    }
+
+    .story-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      margin-top: 0;
+      margin-bottom: 25px;
+      color: var(--primary-color);
+      text-align: center;
+      position: relative;
+    }
+
+    .story-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .story-content p:first-of-type::first-letter {
+      font-size: 3.5rem;
+      float: left;
+      line-height: 0.8;
+      margin-right: 10px;
+      color: var(--primary-color);
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+
+    .storybook img {
+      margin-top: 30px;
+      max-width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      transition: all 0.5s;
+    }
+
+    .storybook img:hover {
+      transform: scale(1.03);
+    }
+
+    .loading {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s;
+    }
+
+    .loading.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--accent-color);
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+
+    .control-btn {
+      padding: 8px 16px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 600;
+    }
+
+    .control-btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .book-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 0 50px 50px 0;
+      border-color: transparent var(--accent-color) transparent transparent;
+      border-radius: 0 20px 0 0;
+    }
+
+    .theme-switcher {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .theme-picker {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      color: white;
+      font-weight: 600;
+      z-index: 100;
+    }
+
+    .theme-picker:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .theme-menu {
+      position: absolute;
+      top: 60px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 10px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+      display: none;
+      flex-direction: column;
+      z-index: 100;
+    }
+
+    .theme-menu.active {
+      display: flex;
+    }
+
+    .theme-option {
+      padding: 8px 15px;
+      margin: 4px 0;
+      border-radius: 5px;
+      cursor: pointer;
+      color: #333;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+    }
+
+    .theme-option:hover {
+      background: rgba(0, 0, 0, 0.1);
+    }
+
+    .theme-color {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      margin-right: 10px;
+    }
+
+    .color-default { background-color: #6d4c41; }
+    .color-ocean { background-color: #1a237e; }
+    .color-forest { background-color: #2e7d32; }
+    .color-sunset { background-color: #d84315; }
+    .color-cosmic { background-color: #4a148c; }
+
+    .icon {
+      width: 24px;
+      height: 24px;
+      fill: white;
+    }
+
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+
+    @keyframes floating {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+      }
+
+      .subtitle {
+        font-size: 1rem;
+      }
+
+      .storybook {
+        padding: 25px;
+      }
+      
+      .story-title {
+        font-size: 1.5rem;
+      }
+      
+      .theme-picker {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+      }
+      
+      .theme-option {
+        padding: 6px 12px;
+        font-size: 0.85rem;
+      }
+    }
+
+    .dark-mode {
+      --background-color: #2d2d2d;
+      --text-color: #e0e0e0;
+    }
+
+    .dark-mode .storybook {
+      background: rgba(45, 45, 45, 0.95);
+      color: var(--text-color);
+    }
+
+    .dark-mode textarea {
+      background: #3d3d3d;
+      color: #e0e0e0;
+    }
+
+    
+    .fade-in {
+      animation: fadeIn 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    
+    .shake {
+      animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+      transform: translate3d(0, 0, 0);
+    }
+    
+    @keyframes shake {
+      10%, 90% { transform: translate3d(-1px, 0, 0); }
+      20%, 80% { transform: translate3d(2px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+      40%, 60% { transform: translate3d(4px, 0, 0); }
+    }
+  </style>
+</head>
+<body class="theme-default">
+  <div class="loading">
+    <div class="loading-spinner"></div>
+  </div>
+
+  <div class="theme-switcher" onclick="toggleDarkMode()">
+    <svg class="icon" viewBox="0 0 24 24">
+      <path d="M12,18C11.11,18 10.26,17.8 9.5,17.45C11.56,16.5 13,14.42 13,12C13,9.58 11.56,7.5 9.5,6.55C10.26,6.2 11.11,6 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18M20,8.69V4H15.31L12,0.69L8.69,4H4V8.69L0.69,12L4,15.31V20H8.69L12,23.31L15.31,20H20V15.31L23.31,12L20,8.69Z" />
+    </svg>
+  </div>
+  
+  <div class="theme-picker" onclick="toggleThemeMenu()">
+    <span>Change Theme</span>
+  </div>
+  
+  <div class="theme-menu">
+    <div class="theme-option" onclick="changeTheme('theme-default')">
+      <span class="theme-color color-default"></span>
+      <span>Classic Brown</span>
+    </div>
+    <div class="theme-option" onclick="changeTheme('theme-ocean')">
+      <span class="theme-color color-ocean"></span>
+      <span>Ocean Blue</span>
+    </div>
+    <div class="theme-option" onclick="changeTheme('theme-forest')">
+      <span class="theme-color color-forest"></span>
+      <span>Forest Green</span>
+    </div>
+    <div class="theme-option" onclick="changeTheme('theme-sunset')">
+      <span class="theme-color color-sunset"></span>
+      <span>Sunset Orange</span>
+    </div>
+    <div class="theme-option" onclick="changeTheme('theme-cosmic')">
+      <span class="theme-color color-cosmic"></span>
+      <span>Cosmic Purple</span>
+    </div>
+  </div>
+
+  <div class="container">
+    <header class="animate__animated animate__fadeInDown">
+      <h1 class="floating">📖 AI Storybook</h1>
+      <p class="subtitle">Enter a prompt and let AI craft a magical story just for you</p>
+    </header>
+
+    <form method="post" onsubmit="return handleSubmit(event);" class="animate__animated animate__fadeInUp">
+      <div class="form-group">
+        <textarea name="prompt" id="prompt" placeholder="Once upon a time..." required>{{ prompt or '' }}</textarea>
+        <div class="form-border"></div>
+      </div>
+      
+      <div class="btn-wrapper animate__animated animate__fadeInUp">
+        <button type="submit" id="submitBtn">Tell Me a Story</button>
+      </div>
+    </form>
+
+    {% if story %}
+    <div class="storybook-container fade-in">
+      <div class="storybook">
+        <div class="book-corner"></div>
+        <h2 class="story-title">Your Story</h2>
+        <div class="story-content">{{ story | safe }}</div>
+        {% if image_url %}
+          <img src="{{ image_url }}" alt="Story image" loading="lazy">
+        {% endif %}
+        <div class="controls">
+          <button class="control-btn" onclick="readStory()">Read Aloud</button>
+          <button class="control-btn" onclick="downloadStory()">Download Story</button>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <script>
+    
+    document.addEventListener("DOMContentLoaded", function() {
+      
+      setTimeout(() => {
+        const elements = document.querySelectorAll('.animate__animated');
+        elements.forEach((el, index) => {
+          setTimeout(() => {
+            el.style.visibility = 'visible';
+          }, index * 200);
+        });
+      }, 300);
+      
+      
+      const savedColorTheme = localStorage.getItem('colorTheme');
+      if (savedColorTheme) {
+        changeTheme(savedColorTheme);
+      }
+      
+      const savedDarkMode = localStorage.getItem('darkMode');
+      if (savedDarkMode === 'true') {
+        document.body.classList.add('dark-mode');
+      }
+    });
+
+    
+    function handleSubmit(e) {
+      e.preventDefault();
+      const prompt = document.getElementById("prompt").value.trim();
+      
+      if (prompt === '') {
+        animateFormShake();
+        return false;
+      }
+      
+      showLoading();
+      
+      
+      setTimeout(() => {
+        e.target.submit();
+      }, 1500);
+      
+      return false;
+    }
+    
+    
+    function animateFormShake() {
+      const textarea = document.getElementById('prompt');
+      textarea.classList.add('shake');
+      
+      setTimeout(() => {
+        textarea.classList.remove('shake');
+      }, 500);
+    }
+
+    
+    function showLoading() {
+      document.querySelector('.loading').classList.add('active');
+    }
+
+    
+    function hideLoading() {
+      document.querySelector('.loading').classList.remove('active');
+    }
+
+    
+    const textarea = document.getElementById('prompt');
+    if (textarea) {
+      textarea.addEventListener('input', function() {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+      });
+    }
+
+    
+    document.addEventListener('keydown', function(e) {
+      if (e.key === "Enter" && e.ctrlKey) {
+        document.getElementById('submitBtn').click();
+      }
+    });
+
+    
+    function toggleDarkMode() {
+      document.body.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    }
+    
+   
+    function toggleThemeMenu() {
+      document.querySelector('.theme-menu').classList.toggle('active');
+    }
+    
+    
+    function changeTheme(themeName) {
+      
+      document.body.classList.remove('theme-default', 'theme-ocean', 'theme-forest', 'theme-sunset', 'theme-cosmic');
+      
+      
+      document.body.classList.add(themeName);
+      
+      
+      localStorage.setItem('colorTheme', themeName);
+      
+      
+      document.querySelector('.theme-menu').classList.remove('active');
+    }
+
+    
+    function readStory() {
+      if ('speechSynthesis' in window) {
+        const storyContent = document.querySelector('.story-content').textContent;
+        const utterance = new SpeechSynthesisUtterance(storyContent);
+        utterance.rate = 0.9;
+        window.speechSynthesis.speak(utterance);
+      } else {
+        alert("Sorry, your browser doesn't support text-to-speech!");
+      }
+    }
+
+    
+    function downloadStory() {
+      const storyTitle = document.querySelector('.story-title').textContent;
+      const storyContent = document.querySelector('.story-content').textContent;
+      const element = document.createElement('a');
+      const file = new Blob([storyContent], {type: 'text/plain'});
+      element.href = URL.createObjectURL(file);
+      element.download = `${storyTitle.replace(/\s+/g, '-').toLowerCase()}.txt`;
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+    }
+    
+    
+    document.addEventListener('click', function(e) {
+      const themeMenu = document.querySelector('.theme-menu');
+      const themePicker = document.querySelector('.theme-picker');
+      
+      if (themeMenu.classList.contains('active') && 
+          !themeMenu.contains(e.target) && 
+          !themePicker.contains(e.target)) {
+        themeMenu.classList.remove('active');
+      }
+    });
+  </script>
+</body>
+</html>
